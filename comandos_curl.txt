@@ -1,0 +1,115 @@
+Probar la Conexión Base
+
+curl http://127.0.0.1:5000/
+
+
+
+ Poblar la Base de Datos 
+
+curl -X POST http://127.0.0.1:5000/topologia
+
+
+
+ Obtener TODOS los routers
+
+curl http://127.0.0.1:5000/routers | jq
+
+
+
+Obtener UN router específico
+
+curl http://127.0.0.1:5000/routers/edge | jq
+
+
+
+Consultar las Interfaces de un Router (GET)
+
+
+curl http://127.0.0.1:5000/routers/edge/interfaces | jq
+
+
+
+
+
+Controlar el "Demonio" (Scheduler)
+
+ Activar el demonio (cada 5 min)
+curl -X PUT http://127.0.0.1:5000/topologia
+
+
+ Detener el demonio
+
+curl -X DELETE http://127.0.0.1:5000/topologia
+
+
+
+
+
+
+
+
+
+============================== COMANDOS DEL CRUD ====================================
+
+(C)REATE: Crear un Nuevo Usuario Global
+
+curl -X POST -H "Content-Type: application/json" \
+-d '{"username": "api_user", "password": "cisco123", "privilege": 15}' \
+http://127.0.0.1:5000/usuarios
+
+
+2. (R)EAD: Leer Usuarios de un Router Específico
+curl http://127.0.0.1:5000/routers/edge/usuarios/ | jq
+
+
+3. (D)ELETE: Borrar el Usuario Global
+
+curl -X DELETE -H "Content-Type: application/json" \
+-d '{"username": "api_user"}' \
+http://127.0.0.1:5000/usuarios
+
+
+
+4. PUT 
+curl -X PUT -H "Content-Type: application/json" -d '{"username": "juan", "privilege": 15, "password": "juan"}'\
+http://http://127.0.0.1:5000/routers/edge/usuarios/ 
+
+
+
+
+
+
+
+
+
+
+
+================== MONITOREO DE OCTETOS ========================
+
+Iniciar Monitoreo 
+
+curl -X POST http://127.0.0.1:5000/routers/edge/interfaces/f1_0/octetos/10
+
+
+
+
+Ver Datos Acumulados 
+curl http://127.0.0.1:5000/routers/edge/interfaces/f1_0/octetos/10 | jq
+
+
+
+
+Detener Monitoreo
+curl -X DELETE http://127.0.0.1:5000/routers/edge/interfaces/f1_0/octetos/10
+
+
+
+Gestión de Traps 
+curl -X POST http://127.0.0.1:5000/routers/edge/interfaces/f1_0/estado
+
+
+
+Generación de Gráficas
+
+curl http://127.0.0.1:5000/routers/edge/interfaces/f1_0/grafica --output grafica_f1_0.png
+

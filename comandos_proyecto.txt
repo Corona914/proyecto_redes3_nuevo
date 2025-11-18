@@ -1,0 +1,132 @@
+=== COMANDOS P1 ===
+
+*** Router ***
+
+--- entrar a configuración ---
+
+enable
+configure terminal
+
+--- cambiar nombre al router ---
+
+hostname R1
+
+--- configurar interfaces ---
+
+interface FastEthernet1/0
+ ip address 200.20.20.1 255.255.255.192
+ no shutdown
+exit
+
+interface FastEthernet1/1
+ ip address 200.20.20.65 255.255.255.192
+ no shutdown
+exit
+
+--- guardar información ---
+
+end
+write memory
+
+--- verificación ---
+
+show ip interface brief
+show running-config
+show startup-config
+show ip route
+
+
+*** VPCS ***
+
+--- asignar IP, máscara, gateway ---
+
+
+  # PC1
+ip 200.20.20.75 255.255.255.192 200.20.20.65  # PC2
+ip 200.20.20.76 255.255.255.192 200.20.20.65  # PC3
+
+--- ver configuración ---
+
+show
+
+--- guardar configuración ---
+
+save
+
+--- pruebas de conectividad --- 
+
+ping <IP>
+
+
+*** PC Docker ***
+
+--- configurar IP, máscara ---
+
+ifconfig eth0 200.20.20.11 netmask 255.255.255.192 up
+
+--- configurar gateway ---
+
+route add default gw 200.20.20.1
+
+--- ver configuración ---
+
+ifconfig
+route -n
+
+
+
+
+ ======= CONFIGURACION SSH =============
+
+
+Ip domain-name adminredes.escom.ipn.mx
+Crypto key generate rsa usage-key label sshkey modulus 1024
+
+
+
+
+Ip ssh v 2
+Ip ssh time-out 30
+Ip ssh authentication-retries 3
+
+
+
+Do sh line 
+
+Line vty 0 15 
+Password cisco
+Login local
+Transport input ssh telnet 
+Exit
+ 
+
+Username admin privilege 15 password admin 
+
+
+no router rip 
+no router ospf 1
+
+
+
+==============CREAR ENTORNO VIRTUAL==============
+python3 -m venv proyecto
+
+ACTIVAR
+source proyecto/bin/activate
+
+DESACTIVAR
+deactivate
+
+
+
+
+
+
+INICIAR BASE DE DATOS
+
+flask init-db
+
+
+INICIAR API
+
+flask run
